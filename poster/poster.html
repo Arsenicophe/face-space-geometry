@@ -5,15 +5,19 @@
 <title>Shaping the face space</title>
 <style>
   @page { size: 841mm 1189mm; margin: 0; }
+  @font-face { font-family: "Nunito Sans"; font-weight: 400; src: url("assets/fonts/NunitoSans-400.ttf") format("truetype"); }
+  @font-face { font-family: "Nunito Sans"; font-weight: 500; src: url("assets/fonts/NunitoSans-500.ttf") format("truetype"); }
+  @font-face { font-family: "Nunito Sans"; font-weight: 600; src: url("assets/fonts/NunitoSans-600.ttf") format("truetype"); }
+  @font-face { font-family: "Nunito Sans"; font-weight: 700; src: url("assets/fonts/NunitoSans-700.ttf") format("truetype"); }
   :root {
-    --ink: #1f1f1f; --muted: #5a5a5a; --navy: #14213d; --paper: #ffffff; --soft: #f2f4f8;
+    --ink: #111111; --muted: #111111; --navy: #14213d; --paper: #ffffff; --soft: #f2f4f8;
     --amu: #1F63DE; --arc: #D55E00; --nsm: #0072B2; --con: #009E73; --tri: #CC79A7;
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; background: var(--paper); }
   body {
     width: 841mm; height: 1189mm; overflow: hidden; color: var(--ink);
-    font-family: "Avenir Next", "Helvetica Neue", Arial, sans-serif; font-size: 24pt; line-height: 1.3;
+    font-family: "Nunito Sans", sans-serif; font-size: 24pt; line-height: 1.3;
     -webkit-print-color-adjust: exact; print-color-adjust: exact;
     display: flex; flex-direction: column;
   }
@@ -27,7 +31,7 @@
   .keywords b { color: var(--navy); }
   h1 { font-size: 88pt; line-height: 1.0; margin: 0 0 4mm; font-weight: 700; letter-spacing: -0.5pt; }
   h1 em { font-style: normal; color: var(--amu); }
-  .sub { font-size: 29pt; margin: 0 0 3mm; color: #3a4256; }
+  .sub { font-size: 29pt; margin: 0 0 3mm; color: var(--ink); }
   .authors { font-size: 20pt; color: var(--muted); }
   .authors b { color: var(--navy); }
   main { flex: 1; padding: 8mm 24mm 0; display: flex; flex-direction: column; gap: 7mm; }
@@ -51,7 +55,7 @@
   .pipe .box { background: #fff; border: 1mm solid #d5d9e3; border-radius: 4mm; padding: 2.5mm 4mm; text-align: center;
                font-size: 20pt; line-height: 1.1; font-weight: 600; }
   .pipe .box small { font-weight: 400; color: var(--muted); font-size: 16pt; }
-  .pipe .arrow { font-size: 28pt; color: var(--muted); }
+  .pipe .arr { width: 10mm; flex: none; }
   .pipe img { width: 30mm; border-radius: 3mm; }
   .losses { display: grid; gap: 1.2mm; }
   .loss { font-weight: 700; font-size: 17pt; padding: 0.6mm 4mm; border-radius: 2.5mm; color: #fff; text-align: center; }
@@ -63,6 +67,7 @@
   .math img { max-width: 100%; height: auto; }
   .lf p { margin: 0; font-size: 18pt; line-height: 1.25; }
   .lf p.effect { margin-top: 1.5mm; font-weight: 600; color: var(--navy); }
+  .greek { font-family: "Times New Roman", serif; font-style: italic; }
   .notation { font-size: 16pt; color: var(--muted); margin: 3mm 0 0; }
   footer { display: grid; grid-template-columns: 1fr 52mm; gap: 10mm; align-items: center;
            padding: 5mm 24mm 7mm; font-size: 13.5pt; color: var(--muted); line-height: 1.3; border-top: 0.6mm solid #e3e5ea; margin-top: 3mm; }
@@ -95,8 +100,8 @@
         <p><b>Before AI</b>, everything is far from everything, even two photos of the same person. <b>Training on faces</b> pulls each person together; <b>the loss</b> decides how, and at what cost.</p>
       </div>
       <div class="stats">
-        <div class="stat"><b>×29</b><span>better retrieval once trained on faces (MAP@R 2.5 → 74.2)</span></div>
-        <div class="stat"><b>+31</b><span>MAP@R points from the loss alone (Triplet 43.5 → ArcFace 74.2)</span></div>
+        <div class="stat"><b>×29</b><span>better retrieval once trained on faces (MAP@R from 2.5 to 74.2)</span></div>
+        <div class="stat"><b>+31</b><span>MAP@R points from the loss alone (Triplet 43.5, ArcFace 74.2)</span></div>
         <div class="stat"><b>0</b><span>people shared between training and evaluation</span></div>
       </div>
       <p class="cap">LBP is not on the map: it compares histograms, not points on a sphere.</p>
@@ -127,11 +132,11 @@
       <div class="lf">
         <h3 style="color:var(--arc)">ArcFace</h3>
         <div class="math"><img src="figures/formula_arcface.png" style="width:108.7mm" alt="arcface loss formula"></div>
-        <p>Same, but the photo must win even with an extra angle m = 0.45 rad (≈ 26°), s = 37.</p>
+        <p>Same, but the photo must win even with an extra angle m = 0.45 rad (about 26°), s = 37.</p>
         <p class="effect">Spread like softmax, with tighter groups.</p>
       </div>
     </div>
-    <p class="notation">a: a photo · p: another photo of the same person · n: a photo of someone else · d: distance on the sphere · θ<sub>j</sub>: angle between a photo and person j · [x]<sub>+</sub> = max(x, 0). The effects are read from the formulas and agree with the map; they are an interpretation, not a proof.</p>
+    <p class="notation">a: a photo · p: another photo of the same person · n: a photo of someone else · d: distance on the sphere · <span class="greek">θ</span><sub>j</sub>: angle between a photo and person j · [x]<sub>+</sub> = max(x, 0). The effects are read from the formulas and agree with the map; they are an interpretation, not a proof.</p>
   </section>
 
   <section class="two">
@@ -140,11 +145,11 @@
         <h2>The experiment</h2>
         <div class="pipe">
           <img src="figures/face_query.png" alt="Face crop">
-          <span class="arrow">→</span>
+          <svg class="arr" viewBox="0 0 24 12" aria-hidden="true"><path d="M1 6h19M15 1l6 5-6 5" fill="none" stroke="#111" stroke-width="2"/></svg>
           <div class="box">ResNet-18<br><small>from ImageNet</small></div>
-          <span class="arrow">→</span>
+          <svg class="arr" viewBox="0 0 24 12" aria-hidden="true"><path d="M1 6h19M15 1l6 5-6 5" fill="none" stroke="#111" stroke-width="2"/></svg>
           <div class="box">128-D<br><small>on a sphere</small></div>
-          <span class="arrow">→</span>
+          <svg class="arr" viewBox="0 0 24 12" aria-hidden="true"><path d="M1 6h19M15 1l6 5-6 5" fill="none" stroke="#111" stroke-width="2"/></svg>
           <div class="losses">
             <div class="loss" style="background:var(--tri)">Triplet</div>
             <div class="loss" style="background:var(--con)">Contrastive</div>

@@ -18,6 +18,7 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from matplotlib import font_manager
 import numpy as np
 import pandas as pd
 from PIL import Image
@@ -36,12 +37,15 @@ NAMES = {"eigenfaces": "Eigenfaces", "lbp": "LBP", "fisherfaces": "Fisherfaces",
 YEARS = {"eigenfaces": "1991", "fisherfaces": "1997", "lbp": "2004", "contrastive": "2006",
          "triplet": "2015", "nsoftmax": "2017", "arcface": "2019"}
 LOSSES = ["triplet", "contrastive", "nsoftmax", "arcface"]
-INK, MUTED = "#1F1F1F", "#6B6B6B"
+INK = MUTED = "#111111"  # tout le texte en noir
 GOOD, BAD = "#1A9850", "#D73027"
 BOX = (24, 52, 152, 180)
 MM = 1 / 25.4  # tailles en millimètres, à l'échelle du poster A0
 
-plt.rcParams.update({"font.family": "Avenir Next", "font.size": 20, "text.color": INK,
+FONTS = Path(__file__).resolve().parent / "assets" / "fonts"
+for _ttf in sorted(FONTS.glob("NunitoSans-*.ttf")):
+    font_manager.fontManager.addfont(str(_ttf))
+plt.rcParams.update({"font.family": "Nunito Sans", "font.weight": "medium", "font.size": 20, "text.color": INK,
                      "axes.labelcolor": INK, "xtick.color": INK, "ytick.color": INK,
                      "axes.edgecolor": "#BBBBBB", "axes.spines.top": False,
                      "axes.spines.right": False, "savefig.dpi": 300})
@@ -157,7 +161,7 @@ def plane_figure(summary: pd.DataFrame) -> None:
     ax.text(0.24, -4.08, "ideal corner: each person tight,\ndifferent people far apart",
             ha="left", va="bottom", fontsize=19, color=MUTED, style="italic")
     ax.text(1.80, -2.06, "before AI or\nno face training", ha="right", va="top", fontsize=19,
-            color=COLORS["classical"], style="italic")
+            color=INK, style="italic")
     ax.set_xlim(0.2, 1.85)
     ax.set_ylim(-4.15, -2.0)
     ax.set_xlabel("alignment: distance between photos of the same person   (lower = tighter)",
@@ -204,7 +208,8 @@ def neighbors_figure(emb, names: list[str], zip_path: Path, n_queries: int, k: i
     for r, (m, q, nn) in enumerate(rows):
         ax = axes[r, 0]
         ax.text(1.0, 0.6, NAMES[m].replace("-\n", "").replace("\n", " "), ha="right", va="center", fontsize=22,
-                color=color_of(m), fontweight="bold", transform=ax.transAxes)
+                color=color_of(m) if m in LOSSES else INK, fontweight="bold",
+                transform=ax.transAxes)
         ax.text(1.0, 0.32, f"{counts[m]} correct", ha="right", va="center", fontsize=18,
                 color=MUTED, transform=ax.transAxes)
         ax.axis("off")
