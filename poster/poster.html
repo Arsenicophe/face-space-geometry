@@ -64,15 +64,15 @@
   .lf p { margin: 0; font-size: 18pt; line-height: 1.25; }
   .lf p.effect { margin-top: 1.5mm; font-weight: 600; color: var(--navy); }
   .notation { font-size: 16pt; color: var(--muted); margin: 3mm 0 0; }
-  footer { display: grid; grid-template-columns: 1fr 44mm; gap: 10mm; align-items: center;
+  footer { display: grid; grid-template-columns: 1fr 52mm; gap: 10mm; align-items: center;
            padding: 5mm 24mm 7mm; font-size: 13.5pt; color: var(--muted); line-height: 1.3; border-top: 0.6mm solid #e3e5ea; margin-top: 3mm; }
-  .qr { width: 44mm; height: 44mm; border: 0.8mm dashed #9aa3b5; border-radius: 4mm; display: flex; align-items: center;
-        justify-content: center; text-align: center; font-size: 13pt; color: var(--muted); padding: 3mm; }
+  .qr { width: 52mm; text-align: center; font-size: 12pt; color: var(--muted); }
+  .qr img { width: 46mm; margin: 0 auto 1mm; }
 </style>
 </head>
 <body>
 <header>
-  <div class="topline"><span class="group">G07</span> Master Informatique, Aix-Marseille Université · SRD 2026/27 · Subject 09: face recognition algorithms, before and after AI <span class="draft">Test set · 951 never-seen people</span></div>
+  <div class="topline"><span class="group">G07</span> Master Informatique, Aix-Marseille Université · SRD 2026/27 · Face recognition algorithms, before and after AI <span class="draft">Test set · 951 never-seen people</span></div>
   <img class="logo" src="assets/logo_amu.svg" alt="Aix-Marseille Université">
   <h1>How algorithms shape<br><em>the space of faces</em></h1>
   <p class="sub">Where each method puts the photos of faces, and whether that helps recognise people never seen before.</p>
@@ -197,7 +197,7 @@
 
 <footer>
   <div>Turk &amp; Pentland 1991 (Eigenfaces) · Belhumeur et al. 1997 (Fisherfaces) · Ahonen et al. 2004 (LBP) · Hadsell et al. 2006 (contrastive) · Schroff et al. 2015 (FaceNet, triplet) · Wang et al. 2017 (NormFace) · Deng et al. 2019 (ArcFace) · Wang &amp; Isola 2020 (alignment, uniformity) · Musgrave et al. 2020 (metric learning reality check) · Liu et al. 2015 (CelebA) · He et al. 2016 (ResNet). Code and protocol: github.com/Arsenicophe/SRD-degel</div>
-  <div class="qr">QR code<br>PDF of this poster</div>
+  <div class="qr"><img src="assets/qr_poster.svg" alt="QR code to the PDF of this poster"><span>PDF of this poster</span></div>
 </footer>
 </body>
 </html>
