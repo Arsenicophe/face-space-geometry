@@ -6,17 +6,17 @@ Pas à pas, dans l'ordre. Le détail des choix est dans `docs/protocole.md`.
 
 Sur le Mac, dans un terminal :
 
-1. Créer sur GitHub un dépôt **public** nommé `srd-degel` (vide, sans README).
+1. Créer sur GitHub un dépôt **public** nommé `face-space-geometry` (vide, sans README).
 2. Pousser :
 
 ```bash
 cd ~/Projets/SRD-degel
-git remote add origin https://github.com/Arsenicophe/SRD-degel.git
+git remote add origin https://github.com/Arsenicophe/face-space-geometry.git
 git push -u origin main
 ```
 
 3. Ouvrir le notebook dans Colab :
-   <https://colab.research.google.com/github/Arsenicophe/SRD-degel/blob/main/notebooks/colab.ipynb>
+   <https://colab.research.google.com/github/Arsenicophe/face-space-geometry/blob/main/notebooks/colab.ipynb>
 
 ## 1. À chaque session Colab
 
