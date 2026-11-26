@@ -41,6 +41,9 @@ def set_metadata(pdf: Path) -> None:
 
     writer = PdfWriter(clone_from=PdfReader(pdf))
     writer._info = None  # retire le dictionnaire d'informations d'origine
+    if "/Metadata" in writer._root_object:  # métadonnées XMP (Canva, etc.)
+        del writer._root_object["/Metadata"]
+    writer.compress_identical_objects(remove_identicals=False, remove_orphans=True)
     writer.add_metadata(META)
     tmp = pdf.with_suffix(".tmp.pdf")
     with open(tmp, "wb") as f:
