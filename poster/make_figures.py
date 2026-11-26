@@ -66,7 +66,7 @@ def scores_figure(summary: pd.DataFrame) -> None:
     groups = [("before deep learning", ["eigenfaces", "lbp", "fisherfaces"]),
               ("pretrained,\nno face training", ["brut_acp", "lda"]),
               ("trained on faces", LOSSES)]
-    fig, ax = plt.subplots(figsize=(390 * MM, 185 * MM))
+    fig, ax = plt.subplots(figsize=(390 * MM, 172 * MM))
     x, ticks, labels = 0.0, [], []
     for title, methods in groups:
         start = x
@@ -132,7 +132,7 @@ def plane_figure(summary: pd.DataFrame) -> None:
     """Alignement contre uniformité (Wang et Isola, 2020), toutes les méthodes à cosinus."""
     t = summary[summary.metric.isin(["alignment", "uniformity"])].pivot(
         index="method", columns="metric", values="mean")
-    fig, ax = plt.subplots(figsize=(480 * MM, 245 * MM))
+    fig, ax = plt.subplots(figsize=(480 * MM, 232 * MM))
     labels = {"eigenfaces": ("Eigenfaces (1991)", (22, 0), "left"),
               "fisherfaces": ("Fisherfaces (1997) and ImageNet + LDA", (0, -42), "center"),
               "brut_acp": ("ImageNet + PCA", (-24, 0), "right"),
@@ -179,11 +179,14 @@ def read_faces(zip_path: Path, names: list[str]) -> dict[str, np.ndarray]:
 
 def neighbors_figure(emb, names: list[str], zip_path: Path, n_queries: int, k: int,
                      seed: int, show: int) -> dict[str, str]:
-    """Une requête au hasard (même règle que l'étape 6) et ses k plus proches voisins."""
+    """Une requête au hasard (même règle que l'étape 6) et ses k plus proches voisins.
+
+    Fisherfaces (avant IA), réseau non entraîné sur des visages, puis les 4 pertes.
+    """
     labels = emb["labels"]
     queries = np.random.default_rng(seed).choice(len(labels), n_queries, replace=False)
     rows, counts = [], {}
-    for m in ["brut_acp", *LOSSES]:
+    for m in ["fisherfaces", "brut_acp", *LOSSES]:
         x = emb[m].astype(np.float32)
         x /= np.linalg.norm(x, axis=1, keepdims=True)
         hits = 0
@@ -196,7 +199,7 @@ def neighbors_figure(emb, names: list[str], zip_path: Path, n_queries: int, k: i
                 rows.append((m, q, nn))
         counts[m] = f"{hits}/{n_queries * k}"
     faces = read_faces(zip_path, [names[i] for _, q, nn in rows for i in [q, *nn]])
-    fig, axes = plt.subplots(len(rows), k + 2, figsize=(390 * MM, 258 * MM),
+    fig, axes = plt.subplots(len(rows), k + 2, figsize=(390 * MM, 266 * MM),
                              gridspec_kw={"width_ratios": [1.9, 1, *[1] * k]})
     for r, (m, q, nn) in enumerate(rows):
         ax = axes[r, 0]
@@ -230,7 +233,7 @@ def tsne_figure(emb, n_ids: int, seed: int, perplexity: float, pca_dim: int) -> 
     chosen = np.random.default_rng(seed).choice(np.unique(labels), size=n_ids, replace=False)
     keep = np.isin(labels, chosen)
     cmap = plt.get_cmap("tab20")
-    fig, axes = plt.subplots(1, 3, figsize=(390 * MM, 108 * MM))
+    fig, axes = plt.subplots(1, 3, figsize=(390 * MM, 100 * MM))
     for ax, (m, title) in zip(axes, [("fisherfaces", "Before AI: Fisherfaces"),
                                      ("brut_acp", "ImageNet, no face training"),
                                      ("arcface", "Trained with ArcFace")]):

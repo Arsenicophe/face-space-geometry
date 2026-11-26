@@ -7,7 +7,7 @@
   @page { size: 841mm 1189mm; margin: 0; }
   :root {
     --ink: #1f1f1f; --muted: #5a5a5a; --navy: #14213d; --paper: #ffffff; --soft: #f2f4f8;
-    --arc: #D55E00; --nsm: #0072B2; --con: #009E73; --tri: #CC79A7;
+    --amu: #1F63DE; --arc: #D55E00; --nsm: #0072B2; --con: #009E73; --tri: #CC79A7;
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; background: var(--paper); }
@@ -17,17 +17,19 @@
     -webkit-print-color-adjust: exact; print-color-adjust: exact;
     display: flex; flex-direction: column;
   }
-  header { background: var(--navy); color: #fff; padding: 9mm 24mm 8mm; position: relative; }
+  header { background: #fff; color: var(--navy); padding: 9mm 24mm 7mm; position: relative; border-bottom: 2.5mm solid var(--amu); }
   .draft { font-size: 15pt; background: #ffd166; color: #3d2e00; padding: 1mm 5mm; border-radius: 3mm;
            font-weight: 600; margin-left: 4mm; }
-  .topline { font-size: 19pt; color: #b9c3d9; margin-bottom: 5mm; }
-  .group { background: #ffb37a; color: var(--navy); font-weight: 700; padding: 1mm 5mm; border-radius: 3mm; margin-right: 4mm; }
-  .logo { position: absolute; top: 20mm; right: 24mm; width: 110mm; height: auto; }
-  .keywords { font-size: 18pt; color: #ffd8b8; margin-top: 2mm; }
+  .topline { font-size: 19pt; color: var(--muted); margin-bottom: 5mm; }
+  .group { background: var(--navy); color: #fff; font-weight: 700; padding: 1mm 5mm; border-radius: 3mm; margin-right: 4mm; }
+  .logo { position: absolute; top: 18mm; right: 24mm; width: 125mm; height: auto; }
+  .keywords { font-size: 18pt; color: var(--muted); margin-top: 2mm; }
+  .keywords b { color: var(--navy); }
   h1 { font-size: 88pt; line-height: 1.0; margin: 0 0 4mm; font-weight: 700; letter-spacing: -0.5pt; }
-  h1 em { font-style: normal; color: #ffb37a; }
-  .sub { font-size: 29pt; margin: 0 0 3mm; color: #dfe5f2; }
-  .authors { font-size: 20pt; color: #b9c3d9; }
+  h1 em { font-style: normal; color: var(--amu); }
+  .sub { font-size: 29pt; margin: 0 0 3mm; color: #3a4256; }
+  .authors { font-size: 20pt; color: var(--muted); }
+  .authors b { color: var(--navy); }
   main { flex: 1; padding: 8mm 24mm 0; display: flex; flex-direction: column; gap: 7mm; }
   h2 { font-size: 38pt; margin: 0 0 2mm; color: var(--navy); line-height: 1.1; }
   h2 small { font-size: 22pt; color: var(--muted); font-weight: 500; margin-left: 3mm; }
@@ -70,12 +72,12 @@
 </head>
 <body>
 <header>
-  <div class="topline"><span class="group">Group [N]</span> Master Informatique, Aix-Marseille Université · SRD 2026/27 · Subject 09: face recognition algorithms, before and after AI <span class="draft">Test set · 951 never-seen people</span></div>
-  <img class="logo" src="assets/logo_amu.jpg" alt="Aix-Marseille Université">
+  <div class="topline"><span class="group">G07</span> Master Informatique, Aix-Marseille Université · SRD 2026/27 · Subject 09: face recognition algorithms, before and after AI <span class="draft">Test set · 951 never-seen people</span></div>
+  <img class="logo" src="assets/logo_amu.svg" alt="Aix-Marseille Université">
   <h1>How algorithms shape<br><em>the space of faces</em></h1>
   <p class="sub">Where each method puts the photos of faces, and whether that helps recognise people never seen before.</p>
   <div class="authors"><b>Benaidara Arsène MEKONDION · Lonceny KEITA</b> &nbsp;·&nbsp; Expert: Stéphane AYACHE (Stephane.AYACHE@univ-amu.fr)</div>
-  <div class="keywords">Keywords: face recognition · metric learning · loss functions · embedding geometry · Eigenfaces · ArcFace · CelebA</div>
+  <div class="keywords"><b>Keywords:</b> face recognition · metric learning · loss functions · embedding geometry · Eigenfaces · ArcFace · CelebA</div>
 </header>
 
 <main>
