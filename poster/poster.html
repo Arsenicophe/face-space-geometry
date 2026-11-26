@@ -22,9 +22,7 @@
            font-weight: 600; margin-left: 4mm; }
   .topline { font-size: 19pt; color: #b9c3d9; margin-bottom: 5mm; }
   .group { background: #ffb37a; color: var(--navy); font-weight: 700; padding: 1mm 5mm; border-radius: 3mm; margin-right: 4mm; }
-  .logo { position: absolute; top: 22mm; right: 24mm; width: 120mm; height: 48mm; border: 0.8mm dashed #b9c3d9;
-          border-radius: 4mm; display: flex; align-items: center; justify-content: center; text-align: center;
-          font-size: 18pt; color: #b9c3d9; }
+  .logo { position: absolute; top: 20mm; right: 24mm; width: 110mm; height: auto; }
   .keywords { font-size: 18pt; color: #ffd8b8; margin-top: 2mm; }
   h1 { font-size: 88pt; line-height: 1.0; margin: 0 0 4mm; font-weight: 700; letter-spacing: -0.5pt; }
   h1 em { font-style: normal; color: #ffb37a; }
@@ -58,12 +56,9 @@
   .take li b { color: var(--navy); }
   .losses4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8mm; }
   .lf h3 { margin: 0 0 1.5mm; font-size: 27pt; }
-  .math { font-family: "Times New Roman", "STIX Two Math", serif; font-style: italic; font-size: 23pt;
-          background: #fff; border-radius: 3mm; padding: 2mm 3mm; margin: 0 0 2mm; white-space: nowrap;
-          display: flex; align-items: center; gap: 1.5mm; min-height: 20mm; }
-  .math .up { font-size: 15pt; vertical-align: super; }
-  .frac { display: inline-flex; flex-direction: column; align-items: center; font-size: 19pt; line-height: 1.15; }
-  .frac > span:first-child { border-bottom: 0.4mm solid var(--ink); padding: 0 1mm; }
+  .math { background: #fff; border-radius: 3mm; padding: 2mm 4mm; margin: 0 0 2mm; height: 31mm;
+          display: flex; align-items: center; }
+  .math img { max-width: 100%; height: auto; }
   .lf p { margin: 0; font-size: 18pt; line-height: 1.25; }
   .lf p.effect { margin-top: 1.5mm; font-weight: 600; color: var(--navy); }
   .notation { font-size: 16pt; color: var(--muted); margin: 3mm 0 0; }
@@ -76,10 +71,10 @@
 <body>
 <header>
   <div class="topline"><span class="group">Group [N]</span> Master Informatique, Aix-Marseille Université · SRD 2026/27 · Subject 09: face recognition algorithms, before and after AI <span class="draft">Test set · 951 never-seen people</span></div>
-  <div class="logo">[AMU logo,<br>new charter]</div>
+  <img class="logo" src="assets/logo_amu.jpg" alt="Aix-Marseille Université">
   <h1>How algorithms shape<br><em>the space of faces</em></h1>
   <p class="sub">Where each method puts the photos of faces, and whether that helps recognise people never seen before.</p>
-  <div class="authors"><b>[Member 1] · [Member 2] · [Member 3] · [Member 4]</b> &nbsp;·&nbsp; Expert: [Name] &nbsp;·&nbsp; Contact: [email]</div>
+  <div class="authors"><b>Benaidara Arsène MEKONDION · Lonceny KEITA</b> &nbsp;·&nbsp; Expert: Stéphane AYACHE (Stephane.AYACHE@univ-amu.fr)</div>
   <div class="keywords">Keywords: face recognition · metric learning · loss functions · embedding geometry · Eigenfaces · ArcFace · CelebA</div>
 </header>
 
@@ -111,25 +106,25 @@
     <div class="losses4">
       <div class="lf">
         <h3 style="color:var(--tri)">Triplet</h3>
-        <div class="math">L = [ d(a,p) − d(a,n) + m ]<sub>+</sub></div>
+        <div class="math"><img src="figures/formula_triplet.png" style="width:95.2mm" alt="triplet loss formula"></div>
         <p>Each photo must be closer to its own person than to another one, by a margin m = 0.04.</p>
         <p class="effect">A relative rule: tight groups, people moderately spread.</p>
       </div>
       <div class="lf">
         <h3 style="color:var(--con)">Contrastive</h3>
-        <div class="math">L = [ d(a,p) − m<sub>+</sub> ]<sub>+</sub> + [ m<sub>−</sub> − d(a,n) ]<sub>+</sub></div>
-        <p>Pulls two photos of a person closer than m<sub>+</sub> = 0.40; pushes other people beyond m<sub>−</sub> = 0.65, then stops.</p>
+        <div class="math"><img src="figures/formula_contrastive.png" style="width:141.9mm" alt="contrastive loss formula"></div>
+        <p>Pulls two photos of a person closer than m<sub>pos</sub> = 0.40; pushes other people beyond m<sub>neg</sub> = 0.65, then stops.</p>
         <p class="effect">Very tight groups, but people only need to be a little apart: crowding.</p>
       </div>
       <div class="lf">
         <h3 style="color:var(--nsm)">Norm. softmax</h3>
-        <div class="math">L = −log <span class="frac"><span>e<sup>s cos θ<sub>y</sub></sup></span><span>Σ<sub>j</sub> e<sup>s cos θ<sub>j</sub></sup></span></span></div>
+        <div class="math"><img src="figures/formula_nsoftmax.png" style="width:63.9mm" alt="nsoftmax loss formula"></div>
         <p>Each training person has a point on the sphere. A photo is pulled to its own and pushed from all 7,689 others (s = 31).</p>
         <p class="effect">People spread over the whole sphere.</p>
       </div>
       <div class="lf">
         <h3 style="color:var(--arc)">ArcFace</h3>
-        <div class="math">L = −log <span class="frac"><span>e<sup>s cos(θ<sub>y</sub> + m)</sup></span><span>e<sup>s cos(θ<sub>y</sub> + m)</sup> + Σ<sub>j≠y</sub> e<sup>s cos θ<sub>j</sub></sup></span></span></div>
+        <div class="math"><img src="figures/formula_arcface.png" style="width:108.7mm" alt="arcface loss formula"></div>
         <p>Same, but the photo must win even with an extra angle m = 0.45 rad (≈ 26°), s = 37.</p>
         <p class="effect">Spread like softmax, with tighter groups.</p>
       </div>

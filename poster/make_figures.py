@@ -101,7 +101,7 @@ def hills_figure(scores, summary: pd.DataFrame) -> None:
     rng = np.random.default_rng(0)
     panels = [("fisherfaces", "Before AI: Fisherfaces"), ("contrastive", "Contrastive"),
               ("arcface", "ArcFace")]
-    fig, axes = plt.subplots(1, 3, figsize=(390 * MM, 136 * MM), sharey=False)
+    fig, axes = plt.subplots(1, 3, figsize=(390 * MM, 128 * MM), sharey=False)
     bins = np.linspace(-0.6, 1.0, 81)
     for i, (ax, (m, title)) in enumerate(zip(axes, panels)):
         s = scores[m].astype(np.float32)
@@ -196,7 +196,7 @@ def neighbors_figure(emb, names: list[str], zip_path: Path, n_queries: int, k: i
                 rows.append((m, q, nn))
         counts[m] = f"{hits}/{n_queries * k}"
     faces = read_faces(zip_path, [names[i] for _, q, nn in rows for i in [q, *nn]])
-    fig, axes = plt.subplots(len(rows), k + 2, figsize=(390 * MM, 270 * MM),
+    fig, axes = plt.subplots(len(rows), k + 2, figsize=(390 * MM, 258 * MM),
                              gridspec_kw={"width_ratios": [1.9, 1, *[1] * k]})
     for r, (m, q, nn) in enumerate(rows):
         ax = axes[r, 0]
@@ -249,6 +249,36 @@ def tsne_figure(emb, n_ids: int, seed: int, perplexity: float, pca_dim: int) -> 
     save(fig, "tsne.png")
 
 
+FORMULAS = {
+    "triplet": r"$\mathcal{L} = \left[\, d(a,p) - d(a,n) + m \,\right]_+$",
+    "contrastive": r"$\mathcal{L} = \left[\, d(a,p) - m_{\mathrm{pos}} \,\right]_+"
+                   r" + \left[\, m_{\mathrm{neg}} - d(a,n) \,\right]_+$",
+    "nsoftmax": r"$\mathcal{L} = -\log \dfrac{e^{\,s\,\cos\theta_y}}{\sum_j e^{\,s\,\cos\theta_j}}$",
+    "arcface": r"$\mathcal{L} = -\log \dfrac{e^{\,s\,\cos(\theta_y + m)}}"
+               r"{e^{\,s\,\cos(\theta_y + m)} + \sum_{j \neq y} e^{\,s\,\cos\theta_j}}$",
+}
+
+
+def formulas_figure(fontsize: float = 22) -> dict[str, tuple[float, float]]:
+    """Formules des 4 pertes, rendues comme en LaTeX (mathtext), à la même taille de police.
+
+    Renvoie la taille de chaque image en millimètres, pour l'afficher à l'échelle 1.
+    """
+    sizes = {}
+    with plt.rc_context({"mathtext.fontset": "cm"}):
+        for name, tex in FORMULAS.items():
+            fig = plt.figure(figsize=(1, 1))
+            fig.text(0, 0, tex, fontsize=fontsize, color=INK)
+            OUT.mkdir(parents=True, exist_ok=True)
+            path = OUT / f"formula_{name}.png"
+            fig.savefig(path, bbox_inches="tight", pad_inches=0.02, transparent=True, dpi=300)
+            plt.close(fig)
+            w, h = Image.open(path).size
+            sizes[name] = (round(w / 300 * 25.4, 1), round(h / 300 * 25.4, 1))
+    print("formules (mm) :", sizes)
+    return sizes
+
+
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--eval-dir", required=True)
@@ -262,6 +292,7 @@ def main() -> None:
     assert (names["identity"].to_numpy() == emb["labels"]).all(), "ordre des vecteurs ≠ partition"
     names = names["image"].tolist()
 
+    formulas_figure()
     scores_figure(summary)
     hills_figure(np.load(ev / "scores_seed0.npz"), summary)
     plane_figure(summary)
