@@ -75,7 +75,7 @@
 </head>
 <body>
 <header>
-  <div class="topline"><span class="group">Group [N]</span> Master Informatique, Aix-Marseille Université · SRD 2026/27 · Subject 09: face recognition algorithms, before and after AI <span class="draft">DRAFT · validation results</span></div>
+  <div class="topline"><span class="group">Group [N]</span> Master Informatique, Aix-Marseille Université · SRD 2026/27 · Subject 09: face recognition algorithms, before and after AI <span class="draft">Test set · 951 never-seen people</span></div>
   <div class="logo">[AMU logo,<br>new charter]</div>
   <h1>How algorithms shape<br><em>the space of faces</em></h1>
   <p class="sub">Where each method puts the photos of faces, and whether that helps recognise people never seen before.</p>
@@ -98,8 +98,8 @@
         <p><b>Before AI</b>, everything is far from everything, even two photos of the same person. <b>Training on faces</b> pulls each person together; <b>the loss</b> decides how, and at what cost.</p>
       </div>
       <div class="stats">
-        <div class="stat"><b>×24</b><span>better retrieval once trained on faces (MAP@R 3.0 → 73.8)</span></div>
-        <div class="stat"><b>+30</b><span>MAP@R points from the loss alone (Triplet → ArcFace)</span></div>
+        <div class="stat"><b>×29</b><span>better retrieval once trained on faces (MAP@R 2.5 → 74.2)</span></div>
+        <div class="stat"><b>+31</b><span>MAP@R points from the loss alone (Triplet 43.5 → ArcFace 74.2)</span></div>
         <div class="stat"><b>0</b><span>people shared between training and evaluation</span></div>
       </div>
       <p class="cap">LBP is not on the map: it compares histograms, not points on a sphere.</p>
@@ -156,7 +156,7 @@
           </div>
         </div>
         <ul>
-          <li>CelebA split <b>by person</b>: 7,689 people to train, 924 never-seen people to evaluate. No one in both.</li>
+          <li>CelebA split <b>by person</b>: 7,689 people to train, 924 to tune, 951 never-seen people to test. No one in two sets.</li>
           <li>Fair comparison after Musgrave et al. (2020): same network, recipe and tuning budget (10 trials). <b>Only the loss changes.</b> 3 seeds each.</li>
           <li>Before AI: Eigenfaces, Fisherfaces, LBP, on the same photos.</li>
         </ul>
@@ -164,7 +164,7 @@
       <div>
         <h2>Same person or not?</h2>
         <img src="figures/hills.png" alt="Similarity of same-person and different-person pairs for Fisherfaces, Contrastive and ArcFace">
-        <p class="cap">The map, seen as distances between pairs of photos. On average the 4 losses separate the two hills equally well (AUC 98.6–98.8), but crowding leaves impostors close to true pairs. TAR: share of true pairs accepted when only 1 impostor in 1,000 is.</p>
+        <p class="cap">The map, seen as distances between pairs of photos. On average the 4 losses separate the two hills equally well (AUC 98.7–99.0), but crowding leaves impostors close to true pairs. TAR: share of true pairs accepted when only 1 impostor in 1,000 is.</p>
       </div>
     </div>
     <div>
@@ -176,7 +176,7 @@
 
   <section class="two">
     <div>
-      <h2>Before AI, after AI <small>MAP@R, 924 unseen people</small></h2>
+      <h2>Before AI, after AI <small>MAP@R, 951 unseen people</small></h2>
       <img src="figures/scores.png" alt="Bar chart of MAP@R: classical methods 1 to 13, pretrained network 3 to 5, trained losses 43 to 74">
       <p class="cap">MAP@R: are the photos ranked first the same person? Bars: 95% CI over 3 seeds. All pairs of losses differ significantly.</p>
     </div>
@@ -189,10 +189,10 @@
         <h2>Take-home</h2>
         <ul>
           <li><b>Before AI, nothing is pulled together:</b> photos are spread out, but a person's photos are not close.</li>
-          <li><b>Training on faces pulls each person together</b>: +30 points over the best classical method.</li>
+          <li><b>Training on faces pulls each person together</b>: +31 points over the best classical method (43.5 vs 12.9).</li>
           <li><b>The loss shapes the rest:</b> the tightest groups (Contrastive) crowd people together; the best losses balance tight and spread.</li>
         </ul>
-        <p class="cap">Limits: one dataset (CelebA), one network (ResNet-18), validation numbers until the test set is read once.</p>
+        <p class="cap">Limits: one dataset (CelebA), one network (ResNet-18), all choices made on validation; test set read once, at the end.</p>
       </div>
     </div>
   </section>

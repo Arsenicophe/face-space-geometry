@@ -111,8 +111,10 @@ un run sans coupure.
 - [x] Étape 1 : cache des images (fait sur le Mac ; à refaire à chaque session Colab)
 - [x] Étape 2 : mesures de base sur la validation, faites sur le Mac le 22 novembre
       (brut 3,02, ACP 128 3,01, LDA 5,13 ; `results/2_baselines_val.json`)
-- [ ] Étape 3 : pilote sur Colab, mesure du budget
-- [ ] Étapes 4 et 5 : réglage, entraînements finaux
-- [ ] Étapes 6 et 7 : évaluation sur la validation, puis test une seule fois
+- [x] Étape 3 : pilotes sur Colab (22 novembre), recette retenue (protocole, section 7)
+- [x] Étapes 4 et 5 : réglage, entraînements finaux (22 et 23 novembre)
+- [x] Étape 6 : évaluation sur la validation (23 novembre)
+- [x] Étape 7 : test lu une seule fois le 26 novembre (`runs/20261126-134819_6_eval_test`)
+- [ ] Poster (`poster/`) : informations du groupe, logo AMU et QR code à ajouter ; synthèse de 2 pages
 
 Mettre cette liste à jour quand une étape est terminée.
