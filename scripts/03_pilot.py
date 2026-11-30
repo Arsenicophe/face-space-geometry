@@ -2,7 +2,7 @@
 
 L'époque du pilote est la première époque d'un tirage de réglage : montée du
 taux pendant l'époque, puis cosinus calculé sur toute la durée d'un tirage
-(20 époques). Deux mesures, avant de lancer le réglage :
+(15 époques). Deux mesures, avant de lancer le réglage :
 - la durée d'une époque (entraînement, puis MAP@R sur la validation), d'où le
   temps estimé du réglage et des entraînements finaux ;
 - si chaque perte apprend : MAP@R de validation après une époque, comparé au

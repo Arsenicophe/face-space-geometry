@@ -84,8 +84,7 @@ class EmbeddingNet(nn.Module):
     """Réseau + tête (linéaire, puis BatchNorm si ``batchnorm``) + normalisation L2.
 
     ``train()`` laisse toujours les BatchNorm du réseau en mode évaluation ; la
-    BatchNorm de la tête, elle, s'entraîne (elle recentre les vecteurs, comme la
-    tête standard des réseaux de visages et l'essai du 17 novembre).
+    BatchNorm de la tête, elle, s'entraîne (elle recentre les vecteurs).
     """
 
     def __init__(self, backbone: nn.Module, in_dim: int, out_dim: int, batchnorm: bool = False,

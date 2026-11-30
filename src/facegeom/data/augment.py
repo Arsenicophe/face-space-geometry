@@ -4,7 +4,7 @@ Les images arrivent du cache en octets, de forme (lot, 128, 128, 3). Tout le
 reste se fait sur la carte graphique, en un seul appel par lot :
 
 - entraînement : recadrage aléatoire redimensionné (la méthode de
-  ``RandomResizedCrop`` de torchvision, avec les réglages de Musgrave) et
+  ``RandomResizedCrop`` de torchvision) et
   symétrie horizontale, puis passage en 224 × 224 ;
 - évaluation : simple redimensionnement du carré en 224 × 224, sans hasard.
 

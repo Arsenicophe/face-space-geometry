@@ -26,7 +26,8 @@ import numpy as np
 from PIL import Image
 
 from facegeom.data.crop import crop_face
-from facegeom.data.images import ZIP_PREFIX
+
+ZIP_PREFIX = "img_align_celeba/"
 
 _ZIP_HANDLES: dict[str, zipfile.ZipFile] = {}
 

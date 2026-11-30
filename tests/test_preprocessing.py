@@ -1,4 +1,4 @@
-"""Tests du recadrage (boîte fixe, choisie le 9 novembre et reprise telle quelle)."""
+"""Tests du recadrage (boîte fixe)."""
 
 from pathlib import Path
 

@@ -1,7 +1,7 @@
 """Entraînement d'un run : une perte, des réglages, une graine.
 
 Le réseau entier est entraîné, BatchNorm gelés (protocole, sections 4 et 7).
-Une époque = ``num_batches`` lots de 64 personnes × 4 images. À la fin de chaque
+Une époque = ``num_batches`` lots de 256 images. À la fin de chaque
 époque : MAP@R sur la validation, meilleure époque gardée, point de reprise
 écrit. Un run coupé reprend à l'époque suivante, avec les mêmes lots et les
 mêmes tirages d'augmentation que s'il n'avait pas été coupé.
@@ -70,8 +70,7 @@ def lr_factor(step: int, warmup_steps: int, total_steps: int) -> float:
     """Facteur du taux d'apprentissage au pas ``step`` (0, 1, …).
 
     Montée linéaire pendant ``warmup_steps`` pas, puis décroissance en cosinus
-    jusqu'à 0 à ``total_steps`` (les deux s'appliquent en même temps : on prend
-    le plus petit des deux facteurs, comme dans l'essai du 17 novembre).
+    jusqu'à 0 à ``total_steps`` : on prend le plus petit des deux facteurs.
     """
     warm = (step + 1) / warmup_steps if warmup_steps > 0 else 1.0
     cosine = 0.5 * (1.0 + math.cos(math.pi * min(step / total_steps, 1.0)))
@@ -126,7 +125,7 @@ def run_identity(tcfg: dict, dcfg: dict, loss_name: str, params: dict, seed: int
     identity = {
         "loss": loss_name, "params": {k: float(v) for k, v in params.items()},
         "seed": int(seed), "epochs": int(epochs), "schedule_epochs": int(schedule_epochs),
-        "recipe": {**{k: tcfg.get(k) for k in RECIPE_KEYS},  # clé absente = None (anciens fichiers)
+        "recipe": {**{k: tcfg.get(k) for k in RECIPE_KEYS},  # clé absente : None
                    "input_size": dcfg["input_size"], "normalize": dcfg["normalize"]},
     }
     if max_steps_per_epoch:
@@ -263,7 +262,7 @@ def _train(run_dir, tcfg, dcfg, loss_name, params, seed, epochs, schedule_epochs
         loss_fn.load_state_dict(ckpt["loss"])
         optimizer.load_state_dict(ckpt["optimizer"])
         scheduler.load_state_dict(ckpt["scheduler"])
-        if scaler.is_enabled() and ckpt["scaler"]:  # précision changée de session en session
+        if scaler.is_enabled() and ckpt["scaler"]:  # précision différente à la reprise
             scaler.load_state_dict(ckpt["scaler"])
         history, best, bad_epochs = ckpt["history"], ckpt["best"], ckpt["bad_epochs"]
         start_epoch, elapsed = ckpt["epoch"] + 1, ckpt["elapsed"]

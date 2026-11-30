@@ -21,7 +21,7 @@ def read_split(splits_dir: str | Path, split: str) -> tuple[list[str], np.ndarra
 
 
 def cache_box(dcfg: dict) -> tuple[int, int, int, int]:
-    """Boîte du carré recadré, calculée comme dans l'ancien dépôt et vérifiée."""
+    """Boîte du carré recadré, calculée à partir des repères et vérifiée."""
     box = crop_box(dcfg["crop"])
     expected = tuple(dcfg["crop"]["box"])
     if box != expected:

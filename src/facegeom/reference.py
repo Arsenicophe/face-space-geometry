@@ -1,6 +1,6 @@
 """Mesures de base : vecteurs du ResNet-18 de départ, sans entraînement de perte.
 
-Trois versions, comme dans l'ancien protocole (section 5) :
+Trois versions (protocole, section 5) :
 
 - ``brut``     : vecteurs de 512 tels quels ;
 - ``brut_acp`` : réduits à 128 par ACP ajustée sur l'entraînement (ligne

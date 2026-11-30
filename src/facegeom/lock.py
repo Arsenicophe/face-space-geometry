@@ -1,7 +1,6 @@
 """Verrou d'un dossier de travail : une seule session à la fois.
 
-Leçon de l'incident triplet du 15 novembre : deux copies d'une même cellule
-Colab avaient écrit dans le même dossier. Ici, une session pose un fichier
+Empêche deux sessions d'écrire dans le même dossier. Une session pose un fichier
 ``LOCK.json`` dans le dossier et le rafraîchit régulièrement (battement). Une
 autre session qui trouve un verrou rafraîchi récemment refuse de démarrer. Un
 verrou qui n'a pas été rafraîchi depuis ``stale_after_s`` secondes est

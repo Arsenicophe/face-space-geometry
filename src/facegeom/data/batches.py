@@ -2,7 +2,7 @@
 
 Chaque lot contient ``classes_per_batch`` personnes × ``images_per_class``
 images (64 × 4 = 256), tirées par ``MPerClassSampler`` de
-pytorch-metric-learning, comme dans l'ancien protocole.
+pytorch-metric-learning.
 
 Les lots d'une époque ne dépendent que de la graine et du numéro de l'époque :
 un entraînement repris après une coupure voit exactement les mêmes lots qu'un

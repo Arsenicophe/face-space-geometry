@@ -9,14 +9,14 @@ rédaction, pas encore discutées en groupe.
 Ce protocole remplace celui du dépôt `srd-facegeom` (ResNet-50 Barlow Twins
 gelé, tête linéaire). Le passage au réseau entraîné en entier a été décidé le
 22 novembre 2026, avec l'accord de l'encadrant. Les décisions viennent des notes
-de travail d'Arsène (versions 1 à 7, `docs/notes/`). Les bonnes pratiques de
+de travail du groupe. Les bonnes pratiques de
 l'ancien protocole sont reprises telles quelles (section 12).
 
 **Principe** : ce qui n'est pas clair se tranche par une mesure, pas par une
 prédiction.
 
 Référence principale : Musgrave, Belongie & Lim (2020), *A Metric Learning
-Reality Check*, fiche de lecture dans `references/musgrave2020_fiche.md`.
+Reality Check*.
 Valeurs optimales de ses réglages : matériel supplémentaire en ligne,
 <https://kevinmusgrave.github.io/powerful-benchmarker/papers/mlrc>.
 
@@ -602,7 +602,7 @@ conditions proches de son article d'origine.
 
 | Date | Modification |
 |---|---|
-| 2026-11-22 | Création du protocole « réseau entraîné en entier », avec l'accord de l'encadrant. Décisions reprises des notes de travail d'Arsène, versions 1 à 7 (`docs/notes/`). Bonnes pratiques de l'ancien protocole reprises (section 12) |
+| 2026-11-22 | Création du protocole « réseau entraîné en entier », avec l'accord de l'encadrant. Décisions reprises des notes de travail du groupe. Bonnes pratiques de l'ancien protocole reprises (section 12) |
 | 2026-11-22 | Étape 1 sur le Mac : cache des carrés (train 161 602 images en 94 s, val 19 720 en 7 s). Étape 2 sur le Mac : mesures de base sur la validation (section 5, résultat). Le test n'est pas lu |
 | 2026-11-22 | Après l'essai réel sur le Mac et la relecture du code : tirage divergé consigné sans arrêter le réglage ; pilote = première époque d'un tirage ; essais rapides à part ; garde du test renforcée ; précision float16 sur T4 ; journal par run ; points [à valider] ajoutés (sections 7, 8, 11, 13) |
 | 2026-11-22 | Section 11 : réglages des méthodes classiques décidés (délégation d'Arsène) : Eigenfaces ACP 128, Fisherfaces ACP 512 puis LDA 128, en gris 64 × 64 ; LBP(8, 2) uniforme, grille 7 × 7, sur le carré de 128 px ; limite ajoutée en section 14 |

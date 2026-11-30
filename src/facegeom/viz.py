@@ -15,7 +15,7 @@ from facegeom.data.crop import crop_box, crop_face
 
 COLORS = ["tab:red", "tab:orange", "tab:green", "tab:blue", "tab:purple"]
 
-# Palette validée (dataviz, fond clair, daltonisme) : emplacements 1 et 2
+# Palette lisible par les daltoniens
 SAME_COLOR = "#2a78d6"  # paires « même personne »
 DIFF_COLOR = "#eb6834"  # paires « personnes différentes »
 INK, MUTED, GRID = "#0b0b0b", "#52514e", "#e6e5e1"
@@ -23,10 +23,10 @@ INK, MUTED, GRID = "#0b0b0b", "#52514e", "#e6e5e1"
 
 GOOD, BAD = "#0ca30c", "#d03b3b"  # couleurs d'état, toujours avec ✓ / ✗
 
-# Une couleur et un marqueur par perte, toujours les mêmes (palette validée, emplacements 1 à 4)
+# Une couleur et un marqueur par perte, identiques dans toutes les figures
 LOSS_STYLE = {"nsoftmax": ("#2a78d6", "o"), "arcface": ("#eb6834", "s"),
               "contrastive": ("#1baf7a", "^"), "triplet": ("#eda100", "D")}
-# Repères sans entraînement de tête : réseau gelé en gris foncé, méthodes classiques (pixels) en gris clair
+# Références sans entraînement : réseau de départ en gris foncé, méthodes classiques en gris clair
 REF_STYLE = {"brut": ("#52514e", "d"), "brut_acp": ("#52514e", "X"), "lda": ("#52514e", "P"),
              "eigenfaces": ("#a3a29d", "v"), "fisherfaces": ("#a3a29d", "<"), "lbp": ("#a3a29d", "*")}
 NAMES_FR = {"brut": "brut (512)", "brut_acp": "brut (ACP 128)", "lda": "LDA 128", "eigenfaces": "Eigenfaces",

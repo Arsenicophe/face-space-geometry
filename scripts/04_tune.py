@@ -1,5 +1,5 @@
 """Étape 4 : réglage. 10 tirages par perte dans les plages fixées, graine 100,
-20 époques au plus par tirage, critère MAP@R de validation.
+15 époques au plus par tirage, critère MAP@R de validation.
 
 Relancer la même commande reprend le réglage là où il a été coupé. Une perte
 par session à la fois (verrou) ; plusieurs sessions peuvent travailler en

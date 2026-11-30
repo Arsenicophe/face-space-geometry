@@ -1,6 +1,6 @@
-# Mesures de base et évaluation (étapes 2, 6 et 7). Détail : docs/protocole.md, sections 5 et 10.
+# Mesures de base et évaluation (docs/protocole.md, sections 5 et 10).
 
-dim: 128                            # ACP et LDA des mesures de base, comme la tête
+dim: 128                            # ACP et LDA des mesures de base
 
 verification:                       # toutes les paires positives + échantillon fixe de négatives
   n_negative: 1000000
@@ -9,7 +9,7 @@ verification:                       # toutes les paires positives + échantillon
 
 uniformity: {n_pairs: 1000000, seed: 0, t: 2}   # paires au hasard, Wang & Isola (t = 2)
 
-bootstrap: {n: 1000, seed: 0}       # sur les identités
+bootstrap: {n: 1000, seed: 0}       # tirage des identités avec remise
 
 tsne: {n_identities: 20, seed: 0, perplexity: 30, pca_dim: 50}
 neighbors: {n_queries: 10, n_neighbors: 5, seed: 0}

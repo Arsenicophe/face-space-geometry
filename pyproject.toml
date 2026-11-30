@@ -5,7 +5,8 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "facegeom"
 version = "0.1.0"
-description = "SRD sujet 09 : effet de la fonction de coût sur la géométrie des représentations de visages"
+description = "How the loss function shapes the embedding space of faces (Aix-Marseille Université, SRD project)"
+authors = [{ name = "Benaidara Arsène Mekondion" }, { name = "Lonceny Keita" }]
 readme = "README.md"
 requires-python = ">=3.10"
 # torch et torchvision ne sont pas épinglés : Colab fournit les siens.
@@ -19,11 +20,9 @@ dependencies = [
     "scikit-image",                     # LBP (méthodes classiques)
     "numba",                            # khi-deux rapide pour LBP (facultatif : repli torch)
     "matplotlib",
-    "tqdm",
     "torch",
     "torchvision",
     "pytorch-metric-learning>=3.0,<4",  # 3.x : marge ArcFace en radians
-    "huggingface_hub",
 ]
 
 [project.optional-dependencies]
