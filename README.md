@@ -42,6 +42,6 @@ pytest -q
 
 - Benaidara Arsène Mekondion
 - Lonceny Keita
-- Claude (Anthropic), AI assistant for code and poster layout
+- Claude (Anthropic), AI assistant for code
 
 Expert: Stéphane Ayache.
